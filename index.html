@@ -1162,6 +1162,28 @@ function mockFetch(kind) {
 }
 if (MOCK) { S.settings.calUrl = S.settings.calUrl || 'https://example.invalid/mock'; }
 
+/* ---------- one-tap setup link: #setup=<base64url JSON {u, t}> ---------- */
+(function () {
+  var m = /^#setup=([A-Za-z0-9_\-]+)$/.exec(location.hash || '');
+  if (!m) return;
+  try {
+    var b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    var o = JSON.parse(decodeURIComponent(escape(atob(b64))));
+    var pb = calUrlProblem(o.u);
+    if (!o.u || pb) throw new Error(pb || '주소 없음');
+    if (!o.t || !/^[A-Za-z0-9]{8,64}$/.test(o.t)) throw new Error('토큰 형식 오류');
+    S.settings.calUrl = String(o.u).trim(); S.settings.calToken = String(o.t).trim();
+    S.cache.cal = null; nextTry.cal = 0; fails.cal = 0;
+    save();
+    setTimeout(function () { toast('일정 연결 설정을 저장했어요'); }, 300);
+  } catch (e) {
+    logErr('설정 링크: ' + e.message);
+    setTimeout(function () { toast('설정 링크를 읽지 못했어요: ' + e.message); }, 300);
+  }
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+})();
+
 /* ---------- start ---------- */
 if (Q.get('test')) window.__fdash = { opDate: opDate, wearFor: function (t) { return wearFor(t).map(function (x) { return x.n; }); }, wxOf: function (c, d) { return wxOf(c, d).n; }, isDone: isDone, isActiveToday: isActiveToday, ownerOf: ownerOf };
 render();
