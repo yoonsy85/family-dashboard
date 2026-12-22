@@ -9,6 +9,8 @@
  *   CALENDAR_ID          가족 공용 캘린더 ID (캘린더 설정 > 캘린더 통합 > 캘린더 ID)
  *   TOKEN                setup()을 한 번 실행하면 자동으로 만들어짐
  *   HOLIDAY_CALENDAR_ID  (선택) 공휴일 캘린더 ID. 비우면 공휴일은 보내지 않음
+ *                        구글 캘린더 목록에 '대한민국의 휴일'을 추가한 뒤
+ *                        ko.south_korea.official#holiday@group.v.calendar.google.com
  *   ALIASES              (선택) 화면에 그대로 보이면 곤란한 제목 치환표. 예: {"치과":"병원 일정"}
  *   OWNERS               (선택) 제목으로 주인을 알아보는 표. 예: {"홍":"아빠","김":"엄마","길동":"아들"}
  *                        한 글자는 제목 맨 앞 "홍)" "홍:" 처럼 쓸 때만, 두 글자 이상은 제목 어디에 있어도 인식
