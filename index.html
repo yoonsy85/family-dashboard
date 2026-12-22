@@ -149,6 +149,20 @@ body:not(.mode-day) .mcal,body:not(.mode-day) .mon{display:none}
 .mode-morning .tiles .tile{min-height:6.25rem}
 .mode-morning .tile svg.t{width:2.75rem;height:2.75rem}
 .mode-morning .tile .tn{font-size:1.25rem}
+.mc{cursor:pointer;border-radius:.5rem}
+.mc:active{background:#34352F}
+.dayPop{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25;display:flex;align-items:center;justify-content:center}
+.dayPop[hidden]{display:none}
+.dpCard{width:36rem;max-height:80vh;overflow:auto;background:#2A2B25;border:.0625rem solid #45463E;border-radius:1.25rem;padding:1.25rem 1.5rem}
+.dpHead{display:flex;align-items:center;gap:.75rem;padding-bottom:.75rem;border-bottom:.0625rem solid #3A3B34}
+#dpTitle{font-size:2rem;font-weight:700}
+.dpHol{font-size:1.25rem;color:#E59A8F;font-weight:600}
+.dpHead .hb{margin-left:auto}
+.dpList{display:flex;flex-direction:column}
+.dpRow{display:flex;align-items:center;gap:.75rem;padding:.625rem 0;border-bottom:.0625rem solid #33342E;font-size:1.5rem}
+.dpRow .evTime{width:auto;min-width:5.75rem;font-size:1.375rem}
+.dpRow .evTitle{white-space:normal;word-break:keep-all}
+.dpList .note{padding:1rem 0;font-size:1.5rem}
 .night{position:fixed;inset:0;background:#000;color:#5E5A4F;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;text-align:center}
 .night[hidden]{display:none}
 .nDate{font-size:2.125rem;color:#5E5A4F}
@@ -337,6 +351,12 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
   </div>
   <footer class="status" id="status"></footer>
 </main>
+<div class="dayPop" id="dayPop" hidden>
+  <div class="dpCard" role="dialog" aria-labelledby="dpTitle">
+    <div class="dpHead"><span id="dpTitle"></span><span class="dpHol" id="dpHol"></span><button type="button" class="hb" id="dpClose" aria-label="닫기">닫기</button></div>
+    <div class="dpList" id="dpList"></div>
+  </div>
+</div>
 <div class="night" id="night" hidden>
   <div class="nDate" id="nDate"></div>
   <div class="nClock" id="nClock">--:--</div>
@@ -353,7 +373,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <script>
 (function () {
 'use strict';
-var VERSION = '1.5.2';
+var VERSION = '1.5.3';
 var KEY = 'fdash.v1', KEY_BAK = 'fdash.v1.bak';
 var Q = new URLSearchParams(location.search);
 var MOCK = Q.get('mock');
@@ -986,9 +1006,32 @@ function renderMonth(evs, n) {
     if (inM && byDay[key]) byDay[key].slice(0, 3).forEach(function (w) { var o = h('span', 'mdot'); o.style.background = WHO[w] || WHO['가족']; dots.appendChild(o); });
     cell.appendChild(dots);
     if (hol[key]) cell.title = hol[key];
+    cell.setAttribute('role', 'button'); cell.setAttribute('aria-label', (d.getMonth() + 1) + '월 ' + d.getDate() + '일 일정 보기');
+    (function (dd) { cell.addEventListener('click', function () { openDay(dd); }); })(d);
     box.appendChild(cell);
   }
 }
+var dpTimer = null;
+function openDay(d) {
+  var list = S.cache.cal && ageMin('cal') <= 1440 ? onDay(events(), d) : null, hol = holidays()[ymd(d)];
+  $('dpTitle').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + WD[d.getDay()] + ')';
+  $('dpHol').textContent = hol || '';
+  var box = $('dpList'); clear(box);
+  if (list === null) box.appendChild(h('div', 'note', '일정 정보 없음'));
+  else if (!list.length) box.appendChild(h('div', 'note', '일정 없음'));
+  else list.forEach(function (e) {
+    var r = h('div', 'dpRow');
+    r.appendChild(whoTag(e.who));
+    r.appendChild(h('span', 'evTime', e.allDay ? '종일' : hm(e.start) + (e.end - e.start >= 3600000 ? '–' + hm(e.end) : '')));
+    r.appendChild(h('span', 'evTitle', e.title));
+    box.appendChild(r);
+  });
+  $('dayPop').hidden = false;
+  clearTimeout(dpTimer); dpTimer = setTimeout(closeDay, 20000);
+}
+function closeDay() { clearTimeout(dpTimer); $('dayPop').hidden = true; }
+$('dayPop').addEventListener('click', function (e) { if (e.target === $('dayPop')) closeDay(); });
+$('dpClose').addEventListener('click', closeDay);
 function renderCal() {
   var n = now(), next = $('next'), W = $('weekList'), md = curMode;
   clear(next); clear(W);
