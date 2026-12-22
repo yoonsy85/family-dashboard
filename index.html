@@ -22,6 +22,7 @@ svg.i{fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 /* header */
 .top{display:flex;align-items:center;gap:1rem;padding-bottom:.75rem;border-bottom:.0625rem solid #3A3B34}
 .hdate{font-size:2.5rem;font-weight:700;letter-spacing:-.03rem}
+.dplus{font-weight:600;color:#E9B576}
 .holiday{font-size:1.25rem;color:#E59A8F;border:.125rem solid #E59A8F;border-radius:999px;padding:.125rem .875rem;margin-left:.75rem;vertical-align:middle;font-weight:600}
 .hbtns{margin-left:auto;display:flex;gap:.625rem}
 .hb{display:flex;align-items:center;gap:.5rem;min-height:3rem;padding:0 1.125rem;border:.0625rem solid #4A4B43;border-radius:.75rem;background:#2E2F29;color:#EFE7D6;font-size:1.125rem}
@@ -207,7 +208,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <body>
 <main class="app" id="app">
   <header class="top">
-    <div class="hdate"><span id="date"></span><span class="holiday" id="holiday" hidden></span></div>
+    <div class="hdate"><span id="date"></span> <span class="dplus" id="dplus"></span><span class="holiday" id="holiday" hidden></span></div>
     <div class="hbtns">
       <button type="button" class="hb" id="btnRefresh"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg>새로고침</button>
       <button type="button" class="hb" id="btnSet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button>
@@ -270,7 +271,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <script>
 (function () {
 'use strict';
-var VERSION = '1.4.0';
+var VERSION = '1.4.1';
 var KEY = 'fdash.v1', KEY_BAK = 'fdash.v1.bak';
 var Q = new URLSearchParams(location.search);
 var MOCK = Q.get('mock');
@@ -403,7 +404,7 @@ function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); }
 var PEOPLE = ['아빠', '엄마', '아들'];
 var DEF = {
   v: 1,
-  settings: { place: '서울 종로구', lat: 37.5735, lon: 126.979, outStart: 7, outEnd: 19, umbrella: 50, wearShift: 0, calUrl: '', calToken: '', holidaysText: '', todoTab: '아빠' },
+  settings: { place: '서울 종로구', lat: 37.5735, lon: 126.979, outStart: 7, outEnd: 19, umbrella: 50, wearShift: 0, calUrl: '', calToken: '', holidaysText: '', todoTab: '아빠', dplusFrom: '2022-11-30' },
   todos: [],
   cache: { weather: null, air: null, cal: null },
   log: []
@@ -662,11 +663,20 @@ function buildDial() {
   }
   dialBuilt = true;
 }
+function dPlus(n) {
+  var f = String(S.settings.dplusFrom || '');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return null;
+  var a = parseYmd(f), b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+  if (isNaN(a)) return null;
+  var d = Math.round((b - a) / 86400000) + 1;
+  return d >= 1 ? d : null;
+}
 function renderClock() {
   var n = now();
   if (!dialBuilt) buildDial();
   $('clock').textContent = hm(n);
   $('date').textContent = (n.getMonth() + 1) + '월 ' + n.getDate() + '일 ' + WD[n.getDay()] + '요일';
+  var dp = dPlus(n); $('dplus').textContent = dp === null ? '' : '(D+ ' + dp + ')';
   var hol = holidays()[ymd(n)];
   $('holiday').hidden = !hol; $('holiday').textContent = hol || '';
   var m = n.getMinutes(), a = m * 6 * Math.PI / 180, R = 97;
@@ -1163,6 +1173,7 @@ function drawTodoPane(pane) {
 function drawWeatherPane(pane) {
   pane.appendChild(h('h2', '', '날씨'));
   var s = draft.settings, box = h('div', 'fld');
+  var dpf = field(box, 'D+ 시작일 (이날이 D+ 1)', inp('date', s.dplusFrom)); dpf.addEventListener('input', function () { s.dplusFrom = dpf.value; });
   var pl = field(box, '지역 이름', inp('text', s.place)); pl.addEventListener('input', function () { s.place = pl.value; });
   var la = field(box, '위도', inp('number', s.lat)); la.step = '0.0001'; la.addEventListener('input', function () { s.lat = parseFloat(la.value); });
   var lo = field(box, '경도', inp('number', s.lon)); lo.step = '0.0001'; lo.addEventListener('input', function () { s.lon = parseFloat(lo.value); });
