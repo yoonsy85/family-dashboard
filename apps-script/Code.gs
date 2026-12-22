@@ -31,14 +31,16 @@ function doGet(e) {
   var given = e && e.parameter ? e.parameter.token : '';
   if (!token || given !== token) return json_({ ok: false, error: 'unauthorized' });
 
-  var days = Math.max(1, Math.min(14, parseInt((e.parameter && e.parameter.days) || '8', 10) || 8));
+  var days = Math.max(1, Math.min(45, parseInt((e.parameter && e.parameter.days) || '8', 10) || 8));
+  var back = Math.max(0, Math.min(31, parseInt((e.parameter && e.parameter.back) || '0', 10) || 0));
   var cal = CalendarApp.getCalendarById(props.getProperty('CALENDAR_ID') || '');
   if (!cal) return json_({ ok: false, error: 'calendar not found' });
 
   var tz = Session.getScriptTimeZone();
-  var start = new Date();
-  start.setHours(0, 0, 0, 0);
-  var end = new Date(start.getTime() + days * 86400000);
+  var today = new Date();
+  today.setHours(0, 0, 0, 0);
+  var start = new Date(today.getTime() - back * 86400000);
+  var end = new Date(today.getTime() + days * 86400000);
   var aliases = {};
   try { aliases = JSON.parse(props.getProperty('ALIASES') || '{}'); } catch (err) { aliases = {}; }
 
@@ -65,7 +67,7 @@ function doGet(e) {
     try {
       var hc = CalendarApp.getCalendarById(hid);
       if (hc) {
-        holidays = hc.getEvents(start, new Date(start.getTime() + 40 * 86400000)).map(function (ev) {
+        holidays = hc.getEvents(start, new Date(Math.max(end.getTime(), today.getTime() + 40 * 86400000))).map(function (ev) {
           return { date: Utilities.formatDate(ev.getAllDayStartDate ? ev.getAllDayStartDate() : ev.getStartTime(), tz, 'yyyy-MM-dd'), name: ev.getTitle() };
         });
       }
