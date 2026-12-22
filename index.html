@@ -104,6 +104,7 @@ svg.i{fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .yday.cold{color:#9CCFFF}.yday.warm{color:#F0A460}
 .ptabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
 .ptabs.six{grid-template-columns:repeat(6,minmax(0,1fr))}
+#pane .ptabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .ptabs.six .ptab{font-size:1.0625rem;gap:.375rem}
 .inp.evn{width:4.5rem;padding:0 .5rem}
 .ptab{min-height:3rem;border:.125rem solid #3F403A;border-radius:.75rem;background:#1C1D19;color:#EDE6D6;font-size:1.25rem;font-weight:700;display:flex;align-items:center;justify-content:center;gap:.5rem}
@@ -270,85 +271,155 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 .info{font-size:1.0625rem;color:#EDE6D6;line-height:1.7;margin:0}
 .foot{margin-top:auto;display:flex;gap:.875rem;align-items:center;padding-top:.5rem}
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:#3A3B2E;color:#FFC66E;padding:.75rem 1.25rem;border-radius:.875rem;font-size:1.125rem;z-index:20}
+
+/* ---- 1.6 zen layout ---- */
+.app{padding:2rem 2.75rem .75rem;gap:0;position:relative}
+.legacy{display:none!important}
+.zbtns{position:absolute;top:1.25rem;right:1.5rem;display:flex;gap:.5rem;z-index:2}
+.zb{width:2.75rem;height:2.75rem;border:0;background:transparent;color:#6F6A5F;display:flex;align-items:center;justify-content:center;border-radius:.75rem}
+.zb svg{width:1.5rem;height:1.5rem;stroke-width:1.6;stroke:currentColor}
+.zb:active{background:#1C1D19}
+.zen{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 27.5rem;grid-template-rows:minmax(0,1fr) auto;column-gap:4.5rem}
+.when{grid-column:1;grid-row:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.hdate{font-size:1.75rem;font-weight:400;color:#CFC8B8;letter-spacing:.03rem}
+.dplus{font-weight:500;color:#D8B27A;margin-left:.875rem;font-size:1.5rem}
+.holiday{font-size:1.125rem;border-width:.0625rem;padding:0 .625rem}
+.clock{font-size:10.5rem;font-weight:200;line-height:.95;letter-spacing:-.375rem;margin:.25rem 0 0 -.375rem;color:#F4EFE4}
+.wxl{display:flex;align-items:baseline;gap:1.125rem;margin-top:.75rem}
+.wxl svg{width:2.75rem;height:2.75rem;align-self:center;stroke-width:1.5}
+.wxl .ib{fill:#0B0B0A}
+.wxl .dwxT{font-size:3.5rem;font-weight:300;color:#F4EFE4}
+.wxl .dwxN{font-size:1.75rem;color:#F4EFE4}
+.wxl .rng{font-size:1.5rem;color:#A9A293}
+.say{font-size:1.5rem;font-weight:600;color:#F0B36A;text-align:left;margin-top:.375rem}
+.zline{display:flex;flex-wrap:wrap;gap:.5rem 1.375rem;align-items:center;font-size:1.375rem;color:#A9A293;margin-top:.5rem}
+.zline .yday{font-size:1.375rem;color:#A9A293;min-height:0}
+.zline .yday.cold{color:#9CC7E8}.zline .yday.warm{color:#E8A878}
+.zline .pop{color:#9CC7E8}
+.zline .aircard{background:none;border:0;padding:0;border-radius:0;gap:.5rem}
+.zline .aircard svg{display:none}
+.zline .aircard .tx{flex-direction:row-reverse;gap:.5rem;align-items:baseline}
+.zline .aircard .am{display:none}
+.zline .aircard .as{font-size:1.375rem;color:#A9A293}
+.zline .aircard.g2,.zline .aircard.g3{background:none}
+.zline .aircard.g2 .am,.zline .aircard.g3 .am{display:inline;color:#F0B36A;font-size:1.375rem}
+.zline .aircard.g2 .as,.zline .aircard.g3 .as{color:#F0B36A}
+.stale{justify-content:flex-start;margin-top:.375rem}
+.hours{border:0;border-radius:0;padding:0;margin-top:1.125rem;width:auto;display:flex;gap:1.875rem}
+.hr{gap:.25rem}
+.hr .t{font-size:1.125rem;color:#8D8778}
+.hr .t.nd{color:#D8B27A}
+.hr svg{display:none}
+.hr .v{font-size:1.5rem;font-weight:400;color:#E8E2D5}
+.hr .p{font-size:.9375rem;color:#9CC7E8;min-height:1.125rem}
+.zwear{display:flex;align-items:center;gap:1.25rem;margin-top:.75rem;flex-wrap:wrap}
+.zwear .wear{gap:1.375rem}
+.zwear .wearItem{flex-direction:row;width:auto;gap:.5rem;color:#BDB6A7}
+.zwear .wearItem svg{width:1.75rem;height:1.75rem;stroke-width:1.5}
+.zwear .wearItem span{font-size:1.25rem}
+.zwear .chip{background:none;border:0;padding:0;color:#F0B36A;font-size:1.25rem}
+.zwear .chip.warn{background:none;color:#F0B36A}
+.zwear .chip.warn svg{stroke:#F0B36A}
+.sched{grid-column:2;grid-row:1;display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-top:.25rem}
+.cap{font-size:1.0625rem;letter-spacing:.1875rem;color:#7F7A6E;margin:0 0 .5rem}
+.sched .next{border:0;border-left:.125rem solid #F4EFE4;padding:.125rem 0 .125rem 1.125rem;margin-bottom:1.25rem;min-height:0;gap:.25rem}
+.sched .nextHead{display:none}
+.sched .nextMain{gap:.875rem}
+.sched .nextTime{font-size:2.5rem;font-weight:400;color:#D8B27A}
+.sched .nextTitle{font-size:2.5rem;font-weight:500;color:#F4EFE4}
+.sched .nextLeft{font-size:1.1875rem;color:#A9A293}
+.sched .nextLeft svg{display:none}
+.sched .calmsg{font-size:1.75rem;color:#CFC8B8}
+.sched .wlist{flex:1 1 auto;min-height:0}
+.wrow{border:0;padding:.375rem 0 .375rem 1.125rem;position:relative;font-size:1.4375rem;gap:.75rem}
+.wrow .who{position:absolute;left:0;top:50%;width:.4375rem;height:.4375rem;min-width:0;padding:0;margin-top:-.21875rem;font-size:0;border-radius:50%}
+.wrow .wday{width:4rem;color:#A9A293;font-weight:400;font-size:1.25rem}
+.wrow .wday.today{color:#D8B27A}
+.wrow .wday.red{color:#C98A80}
+.wrow .evTime{width:4.75rem;color:#CFC8B8;font-size:1.3125rem}
+.wrow .evTitle{color:#F4EFE4}
+.sched .mcal{margin-top:.75rem;row-gap:0}
+.mw{font-size:.8125rem;color:#6F6A5F;padding-bottom:.25rem}
+.mc{height:1.5rem}
+.mc .mn{width:1.5rem;height:1.5rem;font-size:1.0625rem;font-weight:400;color:#BDB6A7}
+.mc.past .mn,.mc.past .mn.red,.mc.past .mn.blue{opacity:1;color:#5C584F}
+.mc.out .mn{opacity:1;color:#3A3833}
+.mw.red,.mc .mn.red{color:#C98A80}.mw.blue,.mc .mn.blue{color:#8EA9C8}
+.mc .mn.today{background:#E8E2D5;color:#0B0B0A}
+.mdots{height:0;position:relative;top:-.1875rem;gap:.125rem}
+.mdot{width:.1875rem;height:.1875rem}
+.band{grid-column:1/3;grid-row:2;display:flex;gap:2.5rem;border-top:.0625rem solid #26251F;padding-top:1rem;margin-top:1rem;position:relative}
+.fam{flex:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem;min-width:0}
+.grp{min-width:0}
+.gh{display:flex;align-items:center;gap:.625rem;font-size:1.125rem;color:#A9A293;margin-bottom:.25rem;min-height:1.75rem}
+.gh i{width:.5625rem;height:.5625rem;border-radius:50%;display:inline-block}
+.gh .cnt{font-size:1rem;color:#7F7A6E;margin-left:.25rem}
+.zt{display:flex;align-items:center;gap:.75rem;width:100%;border:0;background:none;color:#F4EFE4;font-size:1.75rem;padding:.3125rem 0;text-align:left;min-height:3rem}
+.zt .c{width:1.5rem;height:1.5rem;border:.09375rem solid #8D8778;border-radius:50%;flex-shrink:0}
+.zt .lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zt small{font-size:1.0625rem;color:#C9945C}
+.zt.done{color:#5C584F}.zt.done .c{background:#5C584F;border-color:#5C584F}
+.zt.none{color:#5C584F;font-size:1.375rem;pointer-events:none}
+.fam.dense .zt{font-size:1.5rem;min-height:2.5rem;padding:.125rem 0}
+.kitg{flex:1.3;min-width:0}
+.band .tiles{display:flex;flex-wrap:wrap;gap:.5rem 1.125rem}
+.band .tile{min-height:0;border:0;background:none;padding:.25rem 0;width:auto;color:#CFC8B8}
+.band .tile svg.t{width:2.25rem;height:2.25rem;stroke:#E8E2D5;stroke-width:1.5}
+.band .tile .tn{font-size:1.125rem;font-weight:400}
+.band .tile .ts{display:none}
+.band .tile.done{background:none}.band .tile.done svg.t,.band .tile.done .tn{opacity:.3;text-decoration:none}
+.band .tile .ck{display:none}
+.band .note{font-size:1.25rem;color:#5C584F}
+.zadd{position:absolute;right:0;top:.75rem;width:2.5rem;height:2.5rem;border:.0625rem solid #3A3833;border-radius:50%;background:none;color:#A9A293;display:flex;align-items:center;justify-content:center}
+.zadd svg{width:1.25rem;height:1.25rem;stroke-width:1.8;stroke:currentColor}
+.zen.tight .clock{font-size:8.5rem}
+.zen.tight .hours{margin-top:.75rem}
+.status{border-top:0;font-size:.9375rem;color:#5C584F;height:1.25rem;padding-top:.25rem}
 </style>
 </head>
 <body>
 <main class="app" id="app">
-  <header class="top">
-    <div class="hdate"><span id="date"></span> <span class="dplus" id="dplus"></span><span class="holiday" id="holiday" hidden></span></div>
-    <div class="hbtns">
-      <span class="auto" id="autoInfo"></span><button type="button" class="hb ico" id="btnRefresh" aria-label="지금 다시 받기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
-      <button type="button" class="hb" id="btnSet"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>설정</button>
-    </div>
-  </header>
-  <div class="cols">
-    <section class="col left">
-      <section class="sec calSec" aria-label="일정">
-        <div class="secHead"><h2 id="calTitle">우리 일정</h2><span class="mon" id="calMonth"></span></div>
-        <div class="mcal" id="mcal" aria-label="이번 달 달력"></div>
-        <div class="next" id="next"></div>
-        <div class="wlist" id="weekList"></div>
-      </section>
-      <section class="sec m-evening" id="shopSec" aria-label="장보기">
-        <div class="secHead"><h2>장보기<span class="cnt" id="shopCount"></span></h2><button type="button" class="secIco addBtn" data-add="장보기" aria-label="장보기 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <div class="tiles words" id="shopList"></div>
-      </section>
+  <div class="zbtns">
+    <button type="button" class="zb" id="btnRefresh" aria-label="지금 다시 받기"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v5h-5"/></svg></button>
+    <button type="button" class="zb" id="btnSet" aria-label="설정"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
+  </div>
+  <div class="zen">
+    <section class="when" aria-label="시계와 날씨">
+      <div class="hdate"><span id="date"></span><span class="dplus" id="dplus"></span><span class="holiday" id="holiday" hidden></span></div>
+      <div class="clock" id="clock" title="3초 길게 누르면 설정">--:--</div>
+      <div class="wxl"><svg class="i" id="wxIco" viewBox="0 0 24 24" role="img" aria-label="날씨"><path class="ia"/><path class="ib"/><path class="ic"/></svg><span class="dwxT" id="wxTemp">--°</span><span class="dwxN" id="wxName">--</span><span class="rng" id="wxRange"></span></div>
+      <div class="say" id="say"></div>
+      <div class="zline"><span id="wxFeels">체감 --°</span><span class="yday" id="yday"></span><span class="pop" id="wxPop">--%</span><span class="aircard" id="airMini"></span></div>
+      <div class="row stale" id="wxStale" hidden><svg class="i io" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span id="wxStaleText"></span></div>
+      <div class="hours" id="hours" aria-label="3시간 간격 기온"></div>
+      <div class="zwear"><div class="wear" id="wear"></div><span class="badges" id="alerts"></span></div>
     </section>
-
-    <section class="col mid" aria-label="시계와 날씨">
-      <div class="dial" id="dial">
-        <svg class="face" id="face" viewBox="0 0 200 200" aria-hidden="true">
+    <section class="sched" aria-label="일정">
+      <div class="cap">다음</div>
+      <div class="next" id="next"></div>
+      <div class="cap" id="calTitle">이번 주</div>
+      <div class="wlist" id="weekList"></div>
+      <div class="mcal" id="mcal" aria-label="이번 달 달력"></div>
+    </section>
+    <section class="band" aria-label="가족 할 일">
+      <div class="fam" id="todoList"></div>
+      <div class="grp kitg"><div class="gh">등원 준비물<span class="cnt" id="kitCount"></span></div><div class="tiles" id="kitList"></div></div>
+      <button type="button" class="zadd" id="btnAddTodo" data-add="family" aria-label="할 일·준비물 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+    </section>
+  </div>
+  <div class="legacy" hidden aria-hidden="true">
+    <span id="calMonth"></span><span id="todoCount"></span><span id="autoInfo"></span>
+    <div class="dial" id="dial"><svg class="face" id="face" viewBox="0 0 200 200" aria-hidden="true">
           <circle cx="100" cy="100" r="97" fill="#1A1D16" stroke="#4A5440" stroke-width="1.2"/>
           <circle cx="100" cy="100" r="70" fill="none" stroke="#2F3529" stroke-width=".8"/>
           <g id="ticks"></g>
           <path id="arc" fill="none" stroke="#FFC66E" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
           <circle id="mark" r="4" fill="#FFC66E" stroke="#0D0D0B" stroke-width="1.2"/>
-        </svg>
-        <div class="dialIn">
-          <div class="clock" id="clock" title="3초 길게 누르면 설정">--:--</div>
-          <div class="dwx"><svg class="i" id="wxIco" viewBox="0 0 24 24" role="img" aria-label="날씨"><path class="ia"/><path class="ib"/><path class="ic"/></svg><span class="dwxN" id="wxName">--</span><span class="dwxT" id="wxTemp">--°</span></div>
-          <div class="yday" id="yday"></div>
-        </div>
-      </div>
-      <div class="say" id="say"></div>
-      <div class="row sayD">
-        <span class="row"><svg class="i is" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0zM12 11v6"/></svg><span id="wxFeels">체감 --°</span></span>
-        <span class="row" style="color:#8EC5FF"><svg class="i ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.5 9 7 12 3z"/></svg><span id="wxPop">--%</span></span>
-        <span id="wxRange"></span>
-      </div>
-      <div class="row stale" id="wxStale" hidden><svg class="i io" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span id="wxStaleText"></span></div>
-      <div class="outing m-day" aria-label="외출 준비">
-        <div class="wear" id="wear"></div>
-        <div class="aircard" id="airMini"></div>
-        <span class="badges" id="alerts"></span>
-      </div>
-      <div class="hours" id="hours" aria-label="3시간 간격 기온"></div>
-    </section>
-
-    <section class="col right">
-      <section class="sec m-morning" id="prepSec" aria-label="외출 준비">
-        <div class="secHead"><h2>외출 준비</h2></div>
-        <div class="wear" id="wearBig"></div>
-        <div class="aircard big" id="airBig"></div>
-        <span class="badges" id="alertsBig"></span>
-      </section>
-      <section class="sec grow m-day" id="famSec" aria-label="가족 할 일">
-        <div class="secHead"><h2>가족 할 일<span class="cnt" id="todoCount"></span></h2><button type="button" class="secIco addBtn" id="btnAddTodo" data-add="family" aria-label="할 일 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <div class="tlist" id="todoList"></div>
-      </section>
-      <section class="sec grow m-evening" id="sonSec" aria-label="아들 미션">
-        <div class="secHead"><h2>아들 미션<span class="cnt" id="sonCount"></span></h2><button type="button" class="secIco addBtn" data-add="아들" aria-label="아들 미션 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <div class="tlist" id="sonList"></div>
-      </section>
-      <section class="sec m-morning m-day" id="kitSec" aria-label="등원 준비물">
-        <div class="secHead"><h2>등원 준비물<span class="cnt" id="kitCount"></span></h2><button type="button" class="secIco addBtn" data-add="준비물" aria-label="등원 준비물 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <div class="tiles" id="kitList"></div>
-      </section>
-      <section class="sec m-evening" id="choreSec" aria-label="집안일">
-        <div class="secHead"><h2>집안일<span class="cnt" id="choreCount"></span></h2><button type="button" class="secIco addBtn" data-add="집안일" aria-label="집안일 추가"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
-        <div class="tiles" id="choreList"></div>
-      </section>
-    </section>
+        </svg></div>
+    <div id="wearBig"></div><div id="airBig"></div><span id="alertsBig"></span>
+    <div id="sonList"></div><span id="sonCount"></span>
+    <div id="choreList"></div><span id="choreCount"></span>
+    <div id="shopList"></div><span id="shopCount"></span>
   </div>
   <footer class="status" id="status"></footer>
 </main>
@@ -374,7 +445,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <script>
 (function () {
 'use strict';
-var VERSION = '1.5.4';
+var VERSION = '1.6.0';
 var KEY = 'fdash.v1', KEY_BAK = 'fdash.v1.bak';
 var Q = new URLSearchParams(location.search);
 var MOCK = Q.get('mock');
@@ -757,10 +828,10 @@ function toggleTodo(id) {
 /* ---------- render ---------- */
 var curMode = 'day', peekUntil = 0;
 function modeOf(n) {
-  var f = Q.get('mode'); if (f) return f;
+  var f = Q.get('mode'); if (f === 'night' || f === 'day') return f;
   if (S.settings.screenMode === 'day' || Date.now() < peekUntil) return 'day';
   var hr = n.getHours();
-  return hr >= 6 && hr < 9 ? 'morning' : hr >= 9 && hr < 17 ? 'day' : hr >= 17 && hr < 22 ? 'evening' : 'night';
+  return hr >= 6 && hr < 22 ? 'day' : 'night';
 }
 function applyMode() {
   var m = modeOf(now());
@@ -1036,7 +1107,7 @@ $('dpClose').addEventListener('click', closeDay);
 function renderCal() {
   var n = now(), next = $('next'), W = $('weekList'), md = curMode;
   clear(next); clear(W);
-  $('calTitle').textContent = md === 'morning' ? '오늘 일정' : md === 'evening' ? '내일 일정' : '우리 일정';
+  $('calTitle').textContent = '이번 주';
   var c = S.cache.cal, age = ageMin('cal');
   if (!S.settings.calUrl) {
     renderMonth(null, n);
@@ -1162,27 +1233,29 @@ function renderTodos() {
   var od = opDate(now()), box = $('todoList');
   clear(box);
   var groups = PEOPLE.map(function (p) { return { p: p, list: todayOf(p) }; });
-  var rows = 0; groups.forEach(function (g) { rows += Math.max(1, g.list.length); });
-  box.className = 'tlist' + (rows > 9 ? ' dense' : '');
+  var mx = 0; groups.forEach(function (g) { mx = Math.max(mx, g.list.length); });
+  box.className = 'fam' + (mx > 3 ? ' dense' : '');
+  var zn = document.querySelector('.zen'); if (zn) zn.classList.toggle('tight', mx > 3);
   groups.forEach(function (g) {
-    if (!g.list.length) {
-      var e = h('div', 'trw gs');
-      var c = h('span', 'tw'); c.appendChild(whoTag(g.p)); e.appendChild(c);
-      var nm0 = h('div', 'nm'); nm0.appendChild(h('span', 'lb muted', '없음')); e.appendChild(nm0);
-      box.appendChild(e);
-      return;
-    }
-    g.list.forEach(function (t, ix) { box.appendChild(todoRow(t, od, g.p, ix > 0, ix === 0)); });
+    var col = h('div', 'grp'), gh = h('div', 'gh'), dot = h('i'); dot.style.background = WHO[g.p];
+    gh.appendChild(dot); gh.appendChild(document.createTextNode(g.p)); col.appendChild(gh);
+    if (!g.list.length) col.appendChild(h('div', 'zt none', '없음'));
+    g.list.forEach(function (t) {
+      var d = isDone(t, od), b = h('button', 'zt' + (d ? ' done' : '')); b.type = 'button';
+      b.appendChild(h('span', 'c'));
+      b.appendChild(h('span', 'lb', t.label));
+      if (!d && t.kind === 'until' && t.createdOp && t.createdOp < od) { var dd = daysBetween(t.createdOp, od); b.appendChild(h('small', '', '+' + (dd > 99 ? '99' : dd) + '일')); }
+      b.setAttribute('aria-label', g.p + ' ' + t.label + (d ? ' 완료 취소' : ' 완료'));
+      b.addEventListener('click', function () { toggleTodo(t.id); });
+      col.appendChild(b);
+    });
+    box.appendChild(col);
   });
   var all = { cnt: 0, done: 0 };
   PEOPLE.forEach(function (p) { var st = personStats(p, od); all.cnt += st.cnt; all.done += st.done; });
   $('todoCount').textContent = all.cnt ? ' · ' + all.done + ' / ' + all.cnt : '';
   var son = $('sonList'); clear(son);
-  var sl = todayOf('아들');
-  if (!sl.length) son.appendChild(h('div', 'note', '미션 없음'));
-  sl.forEach(function (t) { son.appendChild(todoRow(t, od, null, false, false)); });
-  var st2 = personStats('아들', od); $('sonCount').textContent = st2.cnt ? ' · ' + st2.done + ' / ' + st2.cnt : '';
-  return rows;
+  return mx;
 }
 function tileFor(t, od, words) {
   var today = isActiveToday(t, od), d = isDone(t, od), di = dueIn(t, od);
@@ -1210,7 +1283,7 @@ function renderTiles(id, cat, onlyToday, emptyTxt, countId, countFn) {
 }
 function renderLists() {
   var famRows = renderTodos();
-  $('kitList').className = 'tiles' + (curMode === 'day' && famRows > 6 ? ' words' : '');
+  $('kitList').className = 'tiles';
   renderTiles('kitList', '준비물', true, '없음', 'kitCount', function (l, od) { var d = l.filter(function (t) { return isDone(t, od); }).length; return l.length ? ' · ' + d + ' / ' + l.length : ''; });
   renderTiles('choreList', '집안일', false, '없음', 'choreCount', function (l, od) { var n = l.filter(function (t) { return isActiveToday(t, od) && !isDone(t, od) && dueIn(t, od) <= 0; }).length; return n ? ' · ' + n : ''; });
   renderTiles('shopList', '장보기', false, '없음', 'shopCount', function (l, od) { var n = l.filter(function (t) { return !isDone(t, od); }).length; return n ? ' · ' + n : ''; });
@@ -1359,8 +1432,8 @@ function drawTodoPane(pane) {
     newTodo(); drawPane();
   });
   hd.appendChild(add); pane.appendChild(hd);
-  var tb = h('div', 'ptabs six');
-  CATS.forEach(function (p) {
+  var tb = h('div', 'ptabs');
+  ['아빠', '엄마', '아들', '준비물'].forEach(function (p) {
     var b = h('button', 'ptab'); b.type = 'button'; b.setAttribute('aria-selected', p === setOwner ? 'true' : 'false');
     var col = WHO[p] || CAT_COLOR[p];
     if (p === setOwner) b.style.borderColor = col;
@@ -1480,7 +1553,7 @@ function drawSysPane(pane) {
     '일정 정상 수신: ' + (S.cache.cal ? new Date(S.cache.cal.okAt).toLocaleString('ko-KR') : '없음')
   ];
   var md = h('div', 'kinds'); md.appendChild(h('span', 'small', '화면 구성'));
-  [['auto', '시간대별 자동 (아침 6시·낮 9시·저녁 5시·밤 10시)'], ['day', '항상 낮 화면']].forEach(function (k) {
+  [['auto', '밤 10시–아침 6시 어두운 화면'], ['day', '항상 낮 화면']].forEach(function (k) {
     var b = h('button', 'seg', k[1]); b.type = 'button'; b.setAttribute('aria-pressed', (draft.settings.screenMode || 'auto') === k[0] ? 'true' : 'false');
     b.addEventListener('click', function () { draft.settings.screenMode = k[0]; drawPane(); });
     md.appendChild(b);
