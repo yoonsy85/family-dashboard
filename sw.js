@@ -1,5 +1,5 @@
 // 화면 파일만 저장해 두고(오프라인 대비), 날씨·일정 데이터는 저장하지 않는다.
-var CACHE = 'fdash-shell-v1';
+var CACHE = 'fdash-shell-v2';
 var SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(SHELL); }).then(function () { return self.skipWaiting(); }));
