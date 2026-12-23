@@ -375,6 +375,85 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 .zen.tight .clock{font-size:8.5rem}
 .zen.tight .hours{margin-top:.75rem}
 .status{border-top:0;font-size:.9375rem;color:#5C584F;height:1.25rem;padding-top:.25rem}
+
+/* ---- 1.7 larger, quieter (yugen) ---- */
+.app{padding:1.125rem 1.375rem .375rem}
+.zen{grid-template-columns:minmax(0,1fr) 25rem;column-gap:2.25rem}
+.hdate{font-size:3.125rem;font-weight:500;color:#FFFCF4;letter-spacing:-.03rem;line-height:1.1}
+.dplus{font-weight:400;color:#C9A56E;margin-left:1.125rem;font-size:1.75rem;vertical-align:.375rem}
+.holiday{font-size:1.25rem;vertical-align:.5rem}
+.ztop{display:flex;align-items:center;gap:2.125rem;margin-top:-.625rem}
+.clock{font-size:11.75rem;font-weight:300;line-height:1;letter-spacing:-.3125rem;margin:0 0 0 -.375rem;color:#FFFCF4}
+.zen.tight .clock{font-size:9.5rem}
+.zwx{display:flex;flex-direction:column;gap:.125rem;min-width:0}
+.zwa{display:flex;align-items:center;gap:.75rem}
+.zwa svg{width:3.875rem;height:3.875rem;stroke-width:1.4}
+.zwa .ib{fill:#0B0B0A}
+.zwx .dwxT{font-size:5.25rem;font-weight:400;line-height:1;color:#FFFCF4}
+.zwx .dwxN{font-size:2.125rem;font-weight:500;color:#FFFCF4}
+.zwx .rng{font-size:1.875rem;color:#D6D0C2}
+.zwx .say{font-size:1.5rem;margin-top:.25rem;text-align:left}
+.zline{font-size:1.6875rem;color:#D6D0C2;gap:.5rem 1.75rem;margin-top:.125rem}
+.zline .yday,.zline .yday.cold,.zline .yday.warm{font-size:1.6875rem;color:#D6D0C2}
+.zline .aircard .as{font-size:1.6875rem;color:#D6D0C2}
+.zline .aircard.g2 .am,.zline .aircard.g3 .am{font-size:1.6875rem}
+.zmid{display:flex;gap:1.5rem;margin-top:1rem;min-height:0}
+.zmid .mcal{display:grid;grid-template-columns:repeat(7,3rem);row-gap:.1875rem;margin:0;align-self:start}
+.zmid .mw{font-size:1.0625rem;color:#7F7A6E;height:1.625rem;line-height:1.625rem;padding:0}
+.zmid .mw.red,.zmid .mw.blue{color:#7F7A6E}
+.zmid .mc{height:2.5rem;justify-content:center;position:relative}
+.zmid .mc .mn{width:2.5rem;height:2.5rem;font-size:1.5625rem;font-weight:500;color:#E6E0D2}
+.zmid .mc.past .mn,.zmid .mc.past .mn.red,.zmid .mc.past .mn.blue{color:#5C584F}
+.zmid .mc.out .mn,.zmid .mc.out .mn.red,.zmid .mc.out .mn.blue{color:transparent}
+.zmid .mc.out .mdots{display:none}
+.zmid .mc .mn.red{color:#E0938A}.zmid .mc .mn.blue{color:#E6E0D2}
+.zmid .mc .mn.today{background:#FFFCF4;color:#0B0B0A}
+.zmid .mdots{position:absolute;left:0;right:0;bottom:-.0625rem;top:auto;height:.3125rem;justify-content:center}
+.zmid .mdot{width:.3125rem;height:.3125rem;background:#8D8778!important}
+.zmid .mdot+.mdot{display:none}
+.zcol{display:flex;flex-direction:column;gap:1rem;flex:1;min-width:0}
+.zcol .hours{margin:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.625rem}
+.zcol .hr .t{font-size:1.25rem;color:#BDB6A7}
+.zcol .hr .t.nd{color:#BDB6A7}
+.zcol .hr .v{font-size:1.75rem;font-weight:500;color:#FFFCF4}
+.zcol .hr .p{font-size:1.0625rem;color:#A9A293}
+.zcol .zwear{margin:0}
+.zcol .wearItem{color:#E6E0D2}
+.zcol .wearItem svg{width:2.25rem;height:2.25rem}
+.zcol .wearItem svg .ia,.zcol .wearItem svg .ic{stroke:#BDB6A7}
+.zcol .wearItem span{font-size:1.5625rem;color:#E6E0D2}
+.zwa svg .ia,.zwa svg .ic{stroke:#E6E0D2}
+.zen.tight .zmid .mc{height:2.125rem}.zen.tight .zmid .mc .mn{width:2.125rem;height:2.125rem;font-size:1.375rem}
+.zen.tight .zmid{margin-top:.5rem}
+.zcol .chip,.zcol .chip.warn{font-size:1.5rem}
+.sched{padding-top:.5rem}
+.sched .next{border-left:.125rem solid #8D8778;padding:0 0 0 1.125rem;margin:.5rem 0 2.125rem}
+.sched .nextTime{font-size:2.75rem;font-weight:500;color:#E6E0D2}
+.sched .nextTitle{font-size:2.75rem;font-weight:600;color:#FFFCF4}
+.sched .nextLeft{font-size:1.4375rem;color:#D6D0C2}
+.sched .calmsg{font-size:2rem;color:#E6E0D2}
+.wrow{font-size:1.75rem;font-weight:500;padding:.4375rem 0 .4375rem 1.125rem}
+.wrow .who{width:.5625rem;height:.5625rem;margin-top:-.28rem}
+.wrow .wday{width:4.375rem;font-size:1.4375rem;color:#D6D0C2;font-weight:400}
+.wrow .wday.today{color:#D6D0C2}.wrow .wday.red{color:#E0938A}
+.wrow .evTime{width:5.375rem;font-size:1.5625rem;color:#E6E0D2;font-weight:400}
+.sched .note{font-size:1.375rem;color:#A9A293}
+.band{border-top:.0625rem solid #23221E;padding-top:.75rem;margin-top:.5rem;gap:1.75rem}
+.fam{gap:1.75rem}
+.gh{font-size:1.375rem;color:#D6D0C2}
+.gh i{width:.5rem;height:.5rem;opacity:.85}
+.gh .cnt{display:none}
+.zt{font-size:1.9375rem;font-weight:500;color:#FFFCF4;padding:.3125rem 0;gap:.875rem}
+.zt .c{width:1.6875rem;height:1.6875rem;border:.125rem solid #BDB6A7}
+.zt small{font-size:1.1875rem;color:#A9A293}
+.zt.done{color:#6A665C}.zt.done .c{background:#6A665C;border-color:#6A665C}
+.zt.none{color:#6A665C;font-size:1.5rem}
+.fam.dense .zt{font-size:1.625rem;min-height:2.625rem}
+.band .tile svg.t{width:2.625rem;height:2.625rem;stroke:#FFFCF4}
+.band .tile .tn{font-size:1.3125rem;color:#E6E0D2}
+.zb{color:#4A4842}
+.zadd{color:#8D8778;border-color:#34332D}
+.status{height:auto;min-height:.5rem;font-size:.875rem;color:#5C584F;padding-top:0}
 </style>
 </head>
 <body>
@@ -386,20 +465,29 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
   <div class="zen">
     <section class="when" aria-label="시계와 날씨">
       <div class="hdate"><span id="date"></span><span class="dplus" id="dplus"></span><span class="holiday" id="holiday" hidden></span></div>
-      <div class="clock" id="clock" title="3초 길게 누르면 설정">--:--</div>
-      <div class="wxl"><svg class="i" id="wxIco" viewBox="0 0 24 24" role="img" aria-label="날씨"><path class="ia"/><path class="ib"/><path class="ic"/></svg><span class="dwxT" id="wxTemp">--°</span><span class="dwxN" id="wxName">--</span><span class="rng" id="wxRange"></span></div>
-      <div class="say" id="say"></div>
-      <div class="zline"><span id="wxFeels">체감 --°</span><span class="yday" id="yday"></span><span class="pop" id="wxPop">--%</span><span class="aircard" id="airMini"></span></div>
+      <div class="ztop">
+        <div class="clock" id="clock" title="3초 길게 누르면 설정">--:--</div>
+        <div class="zwx">
+          <div class="zwa"><svg class="i" id="wxIco" viewBox="0 0 24 24" role="img" aria-label="날씨"><path class="ia"/><path class="ib"/><path class="ic"/></svg><span class="dwxT" id="wxTemp">--°</span></div>
+          <div class="dwxN" id="wxName">--</div>
+          <div class="rng" id="wxRange"></div>
+          <div class="say" id="say"></div>
+        </div>
+      </div>
+      <div class="zline"><span id="wxFeels">체감 --°</span><span class="yday" id="yday"></span><span class="aircard" id="airMini"></span><span class="pop" id="wxPop" hidden></span></div>
       <div class="row stale" id="wxStale" hidden><svg class="i io" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg><span id="wxStaleText"></span></div>
-      <div class="hours" id="hours" aria-label="3시간 간격 기온"></div>
-      <div class="zwear"><div class="wear" id="wear"></div><span class="badges" id="alerts"></span></div>
+      <div class="zmid">
+        <div class="mcal" id="mcal" aria-label="이번 달 달력"></div>
+        <div class="zcol">
+          <div class="hours" id="hours" aria-label="3시간 간격 기온"></div>
+          <div class="zwear"><div class="wear" id="wear"></div><span class="badges" id="alerts"></span></div>
+        </div>
+      </div>
     </section>
     <section class="sched" aria-label="일정">
-      <div class="cap">다음</div>
       <div class="next" id="next"></div>
-      <div class="cap" id="calTitle">이번 주</div>
       <div class="wlist" id="weekList"></div>
-      <div class="mcal" id="mcal" aria-label="이번 달 달력"></div>
+      <span id="calTitle" hidden></span>
     </section>
     <section class="band" aria-label="가족 할 일">
       <div class="fam" id="todoList"></div>
@@ -445,7 +533,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <script>
 (function () {
 'use strict';
-var VERSION = '1.6.0';
+var VERSION = '1.7.0';
 var KEY = 'fdash.v1', KEY_BAK = 'fdash.v1.bak';
 var Q = new URLSearchParams(location.search);
 var MOCK = Q.get('mock');
@@ -946,7 +1034,7 @@ function renderHours(j, n) {
   for (var k = 0; k < 6; k++) {
     var d = new Date(start.getTime() + k * 3 * 3600000), v = j ? at(j, d) : null;
     var nd = d.getDate() !== n.getDate() && d.getHours() === 0;
-    cell('', nd ? '내일 0시' : d.getHours() + '시', nd ? 'nd' : '', v ? wxOf(v.code, v.day) : WX.unknown, v ? deg(v.t) : '--', v && num(v.pop) && v.pop >= 30 ? Math.round(v.pop) + '%' : '');
+    cell('', d.getHours() + '시', nd ? 'nd' : '', v ? wxOf(v.code, v.day) : WX.unknown, v ? deg(v.t) : '--', v && num(v.pop) && v.pop >= 30 ? Math.round(v.pop) + '%' : '');
   }
 }
 function sayFor(j, n, icy, swing, g, diff) {
@@ -1299,12 +1387,11 @@ function renderStatus() {
   }
   var a = ageMin('weather'), b = S.settings.calUrl ? ageMin('cal') : 0, c = ageMin('air');
   var okAt = S.cache.weather ? new Date(S.cache.weather.okAt) : null;
-  if (okAt && a <= 180) item(ICO.check, hm(okAt));
   if (a > 180) item(ICO.wx, a === Infinity ? '날씨 없음' : '날씨 ' + ago(a), 'w');
   if (b > 120) item(ICO.cal, b === Infinity ? '일정 없음' : '일정 ' + ago(b), 'w');
   if (c > 720) item(ICO.air, c === Infinity ? '대기질 없음' : '대기질 ' + ago(c), 'w');
   if (navigator.onLine === false) item(ICO.wifiOff, '인터넷 끊김', 'e');
-  if (!wake.ok) item(ICO.mon, '화면 유지 꺼짐', '');
+  if (!wake.ok) item(ICO.mon, '화면 유지 꺼짐', 'w');
   st.appendChild(h('span', 'src', 'Open-Meteo · CAMS'));
 }
 
