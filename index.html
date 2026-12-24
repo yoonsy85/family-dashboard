@@ -528,7 +528,9 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 .s4 .mc.past .mn{color:#5C584F}.s4 .mc.past .mn.red{color:#6E4E4A}.s4 .mc.past .mn.blue{color:#5C584F}
 .s4 .mc.out .mn,.s4 .mc.out .mn.red,.s4 .mc.out .mn.blue{color:transparent}
 .s4 .mc .mn.red{color:#E0938A}.s4 .mc .mn.blue{color:#E6E0D2}
-.s4 .mc .mn.today{background:#FFFCF4;color:#0B0B0A}
+.s4 .mc .mn.today{width:2.5rem;height:2.5rem;background:#FFB547;color:#0B0B0A;font-weight:800;font-size:1.625rem;box-shadow:0 0 0 .1875rem #0B0B0A,0 0 0 .375rem #FFB547,0 0 1.125rem .25rem rgba(255,181,71,.55);position:relative;z-index:1}
+.s4 .mc.today-cell .mdots{display:none}
+.s4 .mw.now{color:#FFB547;font-weight:700}
 .s4 .mdots{position:absolute;left:0;right:0;bottom:-.0625rem;top:auto;height:.3125rem;justify-content:center;gap:0}
 .s4 .mdot{width:.3125rem;height:.3125rem;background:#8D8778!important}
 .s4 .mdot+.mdot,.s4 .mc.out .mdots{display:none}
@@ -626,7 +628,7 @@ textarea.inp{min-height:7rem;padding:.5rem .75rem;font-size:1rem;font-family:ui-
 <script>
 (function () {
 'use strict';
-var VERSION = '1.8.0';
+var VERSION = '1.8.1';
 var KEY = 'fdash.v1', KEY_BAK = 'fdash.v1.bak';
 var Q = new URLSearchParams(location.search);
 var MOCK = Q.get('mock');
@@ -1282,7 +1284,7 @@ function renderMonth(evs, n) {
   var box = $('mcal'); clear(box);
   var y = n.getFullYear(), m = n.getMonth(), hol = holidays(), t0 = ymd(n);
   $('calMonth').textContent = y + '년 ' + (m + 1) + '월';
-  WD.forEach(function (w, i) { box.appendChild(h('div', 'mw' + (i === 0 ? ' red' : i === 6 ? ' blue' : ''), w)); });
+  WD.forEach(function (w, i) { box.appendChild(h('div', 'mw' + (i === 0 ? ' red' : i === 6 ? ' blue' : '') + (i === n.getDay() ? ' now' : ''), w)); });
   var first = new Date(y, m, 1), last = new Date(y, m + 1, 0), start = addDays(first, -first.getDay());
   var weeks = Math.ceil((first.getDay() + last.getDate()) / 7), byDay = {};
   (evs || []).forEach(function (e) {
@@ -1295,7 +1297,7 @@ function renderMonth(evs, n) {
   });
   for (var i = 0; i < weeks * 7; i++) {
     var d = addDays(start, i), key = ymd(d), inM = d.getMonth() === m;
-    var cell = h('div', 'mc' + (!inM ? ' out' : key < t0 ? ' past' : ''));
+    var cell = h('div', 'mc' + (!inM ? ' out' : key < t0 ? ' past' : '') + (key === t0 ? ' today-cell' : ''));
     var cls = 'mn' + (key === t0 ? ' today' : (d.getDay() === 0 || hol[key]) ? ' red' : d.getDay() === 6 ? ' blue' : '');
     cell.appendChild(h('span', cls, d.getDate()));
     var dots = h('span', 'mdots');
